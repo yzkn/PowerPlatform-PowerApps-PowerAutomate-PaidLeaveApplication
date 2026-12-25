@@ -1,0 +1,214 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "ya_narusawa_dataverse"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      },
+      "shared_office365": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "ya_narusawa_office365"
+        },
+        "api": {
+          "name": "shared_office365"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "Narusawa 管理者のメール (ya_narusawa_adminmail)": {
+          "defaultValue": "なし",
+          "type": "String",
+          "metadata": {
+            "schemaName": "ya_narusawa_adminmail",
+            "description": "フローが失敗したときの通知の宛先。「なし」にすると通知しない"
+          }
+        }
+      },
+      "triggers": {
+        "付与日が変わったとき": {
+          "type": "OpenApiConnectionWebhook",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "SubscribeWebhookTrigger",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "subscriptionRequest/message": 3,
+              "subscriptionRequest/entityname": "ya_staff",
+              "subscriptionRequest/scope": 4,
+              "subscriptionRequest/filteringattributes": "ya_grantedon"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      },
+      "actions": {
+        "取得日数の更新 (付与日の変更)の処理": {
+          "runAfter": {},
+          "type": "Scope",
+          "actions": {
+            "社員": {
+              "runAfter": {},
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "GetItem",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "ya_staffs",
+                  "recordId": "@triggerOutputs()?['body/ya_staffid']"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "付与日以降の条件": {
+              "runAfter": {
+                "社員": [
+                  "Succeeded"
+                ]
+              },
+              "type": "Compose",
+              "inputs": "@if(empty(outputs('社員')?['body/ya_grantedon']), '', concat(' and ya_startdate ge ', outputs('社員')?['body/ya_grantedon']))"
+            },
+            "承認された申請": {
+              "runAfter": {
+                "付与日以降の条件": [
+                  "Succeeded"
+                ]
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "ListRecords",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "ya_applications",
+                  "$select": "ya_days",
+                  "$filter": "_ya_applicant_value eq @{triggerOutputs()?['body/ya_staffid']} and statecode eq 0 and ya_status eq 100000001@{outputs('付与日以降の条件')}"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "承認された日数": {
+              "runAfter": {
+                "承認された申請": [
+                  "Succeeded"
+                ]
+              },
+              "type": "Select",
+              "inputs": {
+                "from": "@outputs('承認された申請')?['body/value']",
+                "select": "@coalesce(item()?['ya_days'], 0)"
+              }
+            },
+            "取得済みの日数を書き込む": {
+              "runAfter": {
+                "承認された日数": [
+                  "Succeeded"
+                ]
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "UpdateOnlyRecord",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "ya_staffs",
+                  "recordId": "@triggerOutputs()?['body/ya_staffid']",
+                  "item/ya_useddays": "@float(xpath(xml(json(concat('{\"r\":{\"v\":', string(body('承認された日数')), '}}'))), 'sum(/r/v)'))"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            }
+          }
+        },
+        "失敗したときの処理": {
+          "runAfter": {
+            "取得日数の更新 (付与日の変更)の処理": [
+              "Failed",
+              "TimedOut"
+            ]
+          },
+          "type": "Scope",
+          "actions": {
+            "管理者のメールがあるとき": {
+              "runAfter": {},
+              "type": "If",
+              "expression": {
+                "contains": [
+                  "@parameters('Narusawa 管理者のメール (ya_narusawa_adminmail)')",
+                  "@@"
+                ]
+              },
+              "actions": {
+                "管理者に通知する": {
+                  "runAfter": {},
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "connectionName": "shared_office365",
+                      "operationId": "SendEmailV2",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365"
+                    },
+                    "parameters": {
+                      "emailMessage/To": "@parameters('Narusawa 管理者のメール (ya_narusawa_adminmail)')",
+                      "emailMessage/Subject": "[Narusawa] 取得日数の更新に失敗しました",
+                      "emailMessage/Body": "<p>フロー「取得日数の更新 (付与日の変更)」の実行に失敗しました。</p><p><a href=\"https://make.powerautomate.com/environments/@{workflow()?['tags']?['environmentName']}/flows/@{workflow()?['name']}/runs/@{workflow()?['run']?['name']}\">実行の詳細</a></p>"
+                    },
+                    "authentication": "@parameters('$authentication')"
+                  }
+                }
+              },
+              "else": {
+                "actions": {}
+              }
+            },
+            "失敗で終了する": {
+              "runAfter": {
+                "管理者のメールがあるとき": [
+                  "Succeeded",
+                  "Failed",
+                  "TimedOut",
+                  "Skipped"
+                ]
+              },
+              "type": "Terminate",
+              "inputs": {
+                "runStatus": "Failed",
+                "runError": {
+                  "message": "取得日数の更新に失敗しました"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "templateName": null
+  },
+  "schemaVersion": "1.0.0.0"
+}

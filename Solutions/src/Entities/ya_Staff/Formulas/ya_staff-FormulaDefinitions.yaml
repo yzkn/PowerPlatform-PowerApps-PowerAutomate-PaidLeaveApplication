@@ -1,0 +1,1 @@
+ya_remainingdays: =If(!IsBlank(ya_granteddays), ya_granteddays - If(IsBlank(ya_useddays), 0, ya_useddays))

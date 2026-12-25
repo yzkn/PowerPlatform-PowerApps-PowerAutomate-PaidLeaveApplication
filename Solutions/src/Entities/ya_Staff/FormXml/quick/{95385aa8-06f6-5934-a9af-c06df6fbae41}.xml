@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{95385aa8-06f6-5934-a9af-c06df6fbae41}</formid>
+    <IntroducedVersion>1.1.0.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <tabs>
+        <tab verticallayout="true" id="{972d1ed8-ce3c-5f57-ac17-81753eccec22}" IsUserDefined="1">
+          <labels>
+            <label description="" languagecode="1041" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section showlabel="false" showbar="false" IsUserDefined="0" id="{4664efcc-813e-51d9-a5fc-3b8a3c60381e}">
+                  <labels>
+                    <label description="全般" languagecode="1041" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{7cc25eb2-b836-5ee5-a158-59073d9cbf1d}" locklevel="0" colspan="1" rowspan="1">
+                        <labels><label description="残日数" languagecode="1041" /></labels>
+                        <control id="ya_remainingdays" classid="{C3EFE0C3-0EC6-42BE-8349-CBD9079DFD8E}" datafieldname="ya_remainingdays" disabled="true" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{f8fbc6fb-626b-57c5-8058-00bfee8ae644}" locklevel="0" colspan="1" rowspan="1">
+                        <labels><label description="付与日数" languagecode="1041" /></labels>
+                        <control id="ya_granteddays" classid="{C3EFE0C3-0EC6-42BE-8349-CBD9079DFD8E}" datafieldname="ya_granteddays" disabled="true" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{6597434e-fc7f-5605-9b71-1a2a4f569a78}" locklevel="0" colspan="1" rowspan="1">
+                        <labels><label description="取得済みの日数" languagecode="1041" /></labels>
+                        <control id="ya_useddays" classid="{C3EFE0C3-0EC6-42BE-8349-CBD9079DFD8E}" datafieldname="ya_useddays" disabled="true" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{e1058b9a-b618-59c1-8679-1f4be716de58}" locklevel="0" colspan="1" rowspan="1">
+                        <labels><label description="付与日" languagecode="1041" /></labels>
+                        <control id="ya_grantedon" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="ya_grantedon" disabled="true" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="残日数" languagecode="1041" />
+    </LocalizedNames>
+  </systemform>
+</forms>

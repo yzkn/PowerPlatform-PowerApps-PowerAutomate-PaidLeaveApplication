@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>0</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>1</isdefault>
+    <savedqueryid>{c8422037-fbfc-4a75-8629-858280fe75fa}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="ya_name" select="1" icon="1" preview="1">
+        <row name="result" id="ya_staffid">
+          <cell name="ya_name" width="159" />
+          <cell name="ya_mailaddress" width="300" />
+          <cell name="ya_department" width="249" />
+          <cell name="ya_manager" width="284" />
+          <cell name="ya_grantedon" width="120" />
+          <cell name="ya_granteddays" width="120" />
+          <cell name="ya_useddays" width="120" />
+          <cell name="ya_remainingdays" width="120" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical">
+        <entity name="ya_staff">
+          <attribute name="ya_grantedon" />
+          <attribute name="ya_granteddays" />
+          <attribute name="ya_useddays" />
+          <attribute name="ya_remainingdays" />
+          <attribute name="ya_staffid" />
+          <attribute name="ya_name" />
+          <order attribute="ya_name" descending="false" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="0" />
+          </filter>
+          <attribute name="ya_mailaddress" />
+          <attribute name="ya_department" />
+          <attribute name="ya_manager" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="アクティブなStaff" languagecode="1041" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>
