@@ -1,0 +1,35 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<EntityRelationships xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <EntityRelationship Name="business_unit_ya_application" />
+  <EntityRelationship Name="business_unit_ya_approvalpath" />
+  <EntityRelationship Name="business_unit_ya_department" />
+  <EntityRelationship Name="business_unit_ya_staff" />
+  <EntityRelationship Name="lk_ya_application_createdby" />
+  <EntityRelationship Name="lk_ya_application_modifiedby" />
+  <EntityRelationship Name="lk_ya_approvalpath_createdby" />
+  <EntityRelationship Name="lk_ya_approvalpath_modifiedby" />
+  <EntityRelationship Name="lk_ya_department_createdby" />
+  <EntityRelationship Name="lk_ya_department_modifiedby" />
+  <EntityRelationship Name="lk_ya_staff_createdby" />
+  <EntityRelationship Name="lk_ya_staff_modifiedby" />
+  <EntityRelationship Name="owner_ya_application" />
+  <EntityRelationship Name="owner_ya_approvalpath" />
+  <EntityRelationship Name="owner_ya_department" />
+  <EntityRelationship Name="owner_ya_staff" />
+  <EntityRelationship Name="team_ya_application" />
+  <EntityRelationship Name="team_ya_approvalpath" />
+  <EntityRelationship Name="team_ya_department" />
+  <EntityRelationship Name="team_ya_staff" />
+  <EntityRelationship Name="user_ya_application" />
+  <EntityRelationship Name="user_ya_approvalpath" />
+  <EntityRelationship Name="user_ya_department" />
+  <EntityRelationship Name="user_ya_staff" />
+  <EntityRelationship Name="ya_Application_Applicant_ya_Staff" />
+  <EntityRelationship Name="ya_Application_ya_Department_ya_Departmen" />
+  <EntityRelationship Name="ya_ApprovalPath_Approver1_ya_Staff" />
+  <EntityRelationship Name="ya_ApprovalPath_Approver2_ya_Staff" />
+  <EntityRelationship Name="ya_ApprovalPath_Approver3_ya_Staff" />
+  <EntityRelationship Name="ya_ApprovalPath_ya_ApprovalPath_ya_Applic" />
+  <EntityRelationship Name="ya_Staff_Manager_ya_Staff" />
+  <EntityRelationship Name="ya_Staff_ya_Department_ya_Department" />
+</EntityRelationships>
